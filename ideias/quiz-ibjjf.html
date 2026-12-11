@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiz IBJJF — Franklin Almeida</title><style>body{font-family:Arial;background:#111;color:#fff;max-width:700px;margin:auto;padding:20px}button{display:block;width:100%;margin:8px 0;padding:12px;background:#c9a227;border:none;border-radius:8px;font-size:16px;cursor:pointer}h1{color:#c9a227}</style></head><body>
+<h1>Quiz IBJJF — Treina as regras</h1><p>Franklin Almeida — Faixa preta — 5 perguntas que caem sempre. Decora a resposta!</p>
+<div id="q"></div><div id="r"></div>
+<script>
+const Q=[
+{q:"Queda estabilizada por 3 segundos vale quanto?",o:["1 ponto","2 pontos","3 pontos","Nada"],a:1},
+{q:"Ezequiel com perigo real: branco tenta, azul raspa e monta. O que marca?",o:["Branco 2, Azul 2","Branco 1 vantagem, Azul 2+4","Branco nada, Azul 4","Branco 1, Azul 1"],a:1},
+{q:"Pegada ilegal para escapar de finalização ENCAIXADA?",o:["Só 1 punição","Reinicia com o golpe encaixado","Desclassifica na hora","Nada"],a:2},
+{q:"Chave de calcanhar é permitida em?",o:["Todas as faixas, GI e NOGI","Marrom e preta adulto NOGI só","Branca e azul","Só no GI"],a:1},
+{q:"4ª e 5ª falta grave sem desclassificar?",o:["Nenhuma categoria","Adulto e Master","Todas até 15 anos","Juvenil 1 e 2"],a:2}];
+let i=0,score=0;
+function show(){ if(i>=Q.length){ document.getElementById('q').innerHTML=`<h2>Fim! ${score}/${Q.length}</h2><p>${score===5?'Perfeito! Oss!':'Revisa a cola e tenta de novo.'}</p><button onclick="location.reload()">Jogar de novo</button>`; return;}
+ document.getElementById('q').innerHTML=`<h2>${i+1}. ${Q[i].q}</h2>`+Q[i].o.map((o,j)=>`<button onclick="ans(${j})">${o}</button>`).join(''); }
+function ans(j){ const ok=j===Q[i].a; if(ok) score++; document.getElementById('r').innerHTML=ok?'✅ Certo!':'❌ Errado — a certa era: '+Q[i].o[Q[i].a]; i++; setTimeout(()=>{document.getElementById('r').innerHTML='';show();},1200); }
+show();
+</script></body></html>

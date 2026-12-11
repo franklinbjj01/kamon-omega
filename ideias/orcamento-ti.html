@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orçamento TI — Franklin Almeida</title><style>body{font-family:Arial;background:#111;color:#fff;max-width:600px;margin:auto;padding:20px}h1{color:#c9a227}label{display:block;margin:12px 0}select,input{width:100%;padding:10px;font-size:16px}#total{font-size:28px;color:#c9a227;margin:20px 0}</style></head><body>
+<h1>Orçamento TI — Franklin Almeida</h1><p>Suporte técnico, redes e hardware em Belém. Preço base por escopo, sem firula — chama no WhatsApp pra fechar.</p>
+<label>Serviço<select id="s" onchange="calc()"><option value="120">Suporte técnico — R$ 120 / escopo</option><option value="120">Redes — R$ 120 / escopo</option><option value="120">Hardware / manutenção — R$ 120 / escopo</option><option value="120">Instalação — R$ 120 / escopo</option></select></label>
+<label>Escopos adicionais (R$ 60 cada)<input id="n" type="number" value="0" min="0" oninput="calc()"></label>
+<div id="total">Total: R$ 120</div>
+<p>Aula particular de jiu-jitsu: R$ 150 / hora — chama no WhatsApp +55 91 98430-7299</p>
+<script>function calc(){ const base=120, extra=parseInt(document.getElementById('n').value||0)*60; document.getElementById('total').innerText='Total: R$ '+(base+extra); } calc();</script>
+</body></html>

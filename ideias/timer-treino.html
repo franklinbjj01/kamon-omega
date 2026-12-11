@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timer de Treino — Jiu-Jitsu — Franklin Almeida</title><style>body{font-family:Arial;background:#111;color:#fff;text-align:center;padding:30px}h1{color:#c9a227}#t{font-size:80px;margin:20px}button{font-size:20px;padding:14px 24px;margin:6px;background:#c9a227;border:none;border-radius:8px;cursor:pointer}</style></head><body>
+<h1>Timer de Treino 🥋</h1><p>Rola de 5 minutos — faixa branca adulto. Descanso 1 minuto.</p>
+<div id="t">05:00</div><div id="fase">Pronto pra rolar?</div>
+<button onclick="start(300,'ROLA!')">Rola 5 min</button>
+<button onclick="start(60,'Descanso')">Descanso 1 min</button>
+<button onclick="stop()">Parar</button>
+<script>let iv=null,sec=0;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function start(s,f){ clearInterval(iv); sec=s; document.getElementById('fase').innerText=f; document.getElementById('t').innerText=fmt(sec); iv=setInterval(()=>{sec--; document.getElementById('t').innerText=fmt(Math.max(sec,0)); if(sec<=0){clearInterval(iv); document.getElementById('fase').innerText='TEMPO! Oss!';}},1000); }
+function stop(){clearInterval(iv); document.getElementById('fase').innerText='Parado.';}
+</script><p>Franklin Almeida — Academia de Jiu-Jitsu — Belém</p></body></html>
